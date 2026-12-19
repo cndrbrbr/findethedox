@@ -1,6 +1,6 @@
 # ADR-002 – Common headless CLI contract for all sub-tasks
 
-**Status:** Proposed · **Date:** 2026-12-19
+**Status:** Accepted (by cndrbrbr, 2026-12-19) · **Date:** 2026-12-19
 
 ## Context
 

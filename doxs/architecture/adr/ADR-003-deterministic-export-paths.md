@@ -1,6 +1,6 @@
 # ADR-003 – Deterministic export output paths with manifest
 
-**Status:** Proposed · **Date:** 2026-12-19
+**Status:** Accepted (by cndrbrbr, 2026-12-19) · **Date:** 2026-12-19
 
 ## Context
 
