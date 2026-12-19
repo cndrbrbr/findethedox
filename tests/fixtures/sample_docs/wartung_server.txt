@@ -1,0 +1,6 @@
+Wartungsprotokoll
+
+Der Techniker Peter Wagner tauscht die Festplatte im Server aus. Danach startet der Server ohne Fehler.
+Die Maschine M393 läuft wieder stabil.
+
+Peter Wagner dokumentiert die Wartung im Protokoll. Der Fehler ERR-0042 tritt nicht mehr auf.

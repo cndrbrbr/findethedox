@@ -1,6 +1,6 @@
 # T0 – Test foundation: pytest, sample database, CI (findethedox)
 
-**Status:** Proposal – awaiting developer approval. No code or test changed.
+**Status:** Approved for implementation by the developer on 2026-12-19 (PR #7, comment on b2d9b57); implemented on the same branch.
 Belongs to: I1 change 6 ([I1-cache-cli.md](I1-cache-cli.md)), done first as its own step so that
 I1–I3 start from a green regression suite (plan, section 3: "existing search
 results on a fixture DB unchanged after I2/I3").
@@ -83,11 +83,11 @@ Prototype run in a Linux container (Python 3.13, PyQt6 6.12): 48 tests,
 ## H. Approval status
 
 ```text
-STATUS: AWAITING DEVELOPER APPROVAL
+STATUS: IMPLEMENTED – AWAITING FINAL REVIEW
 Architecture analysis: Completed
 arc42 documentation: Prepared (chapter 11 T7, doxs/testing/)
 ADR compliance: Checked (ADR-001 enforced by test; deviation from I1 change 6 named in D)
 Implementation proposal: Completed
 Test concept: Prepared
-Implementation authorized: NO
+Implementation authorized: YES (PR #7, 2026-12-19)
 ```
