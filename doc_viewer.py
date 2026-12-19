@@ -1,4 +1,4 @@
-"""Built-in document viewer — opens PDFs, DOCX, and TXT cross-platform."""
+"""Built-in document viewer — PDF as pages; DOCX, DOC, XLSX, XLS, HTML, TXT as text."""
 from __future__ import annotations
 
 import os
@@ -12,6 +12,8 @@ from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QScrollArea,
     QLabel, QPushButton, QWidget, QPlainTextEdit,
 )
+
+from text_extract import extract_text
 
 
 class DocViewerDialog(QDialog):
@@ -27,10 +29,8 @@ class DocViewerDialog(QDialog):
 
         if ext == ".pdf":
             widget = _PdfViewer(filepath, pagenumber, word)
-        elif ext == ".docx":
-            widget = _TextViewer(filepath, word, mode="docx", sentence=sentence)
         else:
-            widget = _TextViewer(filepath, word, mode="txt", sentence=sentence)
+            widget = _TextViewer(filepath, word, sentence=sentence)
 
         layout.addWidget(widget)
 
@@ -122,7 +122,7 @@ class _PdfViewer(QWidget):
 class _TextViewer(QWidget):
     """Shows plain text content with the search word highlighted."""
 
-    def __init__(self, filepath: str, word: str, mode: str, sentence: str = ""):
+    def __init__(self, filepath: str, word: str, sentence: str = ""):
         super().__init__()
         layout = QVBoxLayout(self)
 
@@ -132,12 +132,7 @@ class _TextViewer(QWidget):
         layout.addWidget(editor)
 
         try:
-            if mode == "docx":
-                from docx import Document
-                doc = Document(filepath)
-                text = "\n".join(p.text for p in doc.paragraphs)
-            else:
-                text = Path(filepath).read_text(encoding="utf-8", errors="replace")
+            text = extract_text(filepath)
         except Exception as e:
             editor.setPlainText(f"Cannot open file: {e}")
             return
@@ -161,7 +156,7 @@ class _TextViewer(QWidget):
 def sentences_containing(filepath: str, word: str) -> list[tuple[str, int]]:
     """Return (sentence, page_number) pairs for all sentences containing word.
 
-    page_number is 1-based for PDFs; 0 for DOCX/TXT (page concept not applicable).
+    page_number is 1-based for PDFs; 0 for all other formats.
     """
     ext = Path(filepath).suffix.lower()
     w = word.lower()
@@ -178,13 +173,7 @@ def sentences_containing(filepath: str, word: str) -> list[tuple[str, int]]:
                         results.append((s.strip(), page_idx + 1))
             doc.close()
         else:
-            if ext == ".docx":
-                from docx import Document
-                doc = Document(filepath)
-                text = "\n".join(p.text for p in doc.paragraphs)
-            else:
-                text = Path(filepath).read_text(encoding="utf-8", errors="replace")
-            text = re.sub(r'\s+', ' ', text)
+            text = re.sub(r'\s+', ' ', extract_text(filepath))
             for s in re.split(r'(?<=[.!?])\s+', text):
                 if s.strip() and w in s.lower():
                     results.append((s.strip(), 0))
@@ -233,11 +222,8 @@ def contexts_containing(filepath: str, words: list[str]) -> list[tuple[str, int,
             for page_idx, page in enumerate(doc):
                 scan(page.get_text("text"), page_idx + 1)
             doc.close()
-        elif ext == ".docx":
-            from docx import Document
-            scan("\n".join(p.text for p in Document(filepath).paragraphs), 0)
         else:
-            scan(Path(filepath).read_text(encoding="utf-8", errors="replace"), 0)
+            scan(extract_text(filepath), 0)
     except Exception:
         return []
     return results
