@@ -51,7 +51,8 @@ flowchart LR
 | `query.py` | Queries against source databases: frequencies, co-occurrences, document occurrences, index creation |
 | `cache.py` | Pre-computed cache: `build`, `update`, `needs_update`, read accessors |
 | `config.py` | Persistent settings in `~/.config/findethedox/config.json` |
-| `doc_viewer.py` | Built-in viewer for PDF (pymupdf + highlight), DOCX, TXT; sentence extraction |
+| `doc_viewer.py` | Built-in viewer: PDF as pages (pymupdf + highlight), all other formats as text; sentence extraction |
+| `text_extract.py` | Text of DOCX, DOC, XLSX, XLS, HTML/HTM, TXT; readers copied from allmydox `extractor.py` so viewer and index see the same text |
 
 ---
 
@@ -248,7 +249,7 @@ sentences.
 ```
 _SentenceWorker:
   doc_viewer.sentences_containing(filepath, word)
-  → extract full text (PDF page-by-page, DOCX XML, TXT)
+  → extract full text (PDF page-by-page; other formats via text_extract)
   → split into sentences
   → filter to sentences containing the word
   → ready → populate sentence list
