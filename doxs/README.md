@@ -10,6 +10,7 @@ indexed by allmydox and explored in findethedox.
 | [architecture/arc42/](architecture/arc42/) | arc42 chapters 1–12. Every chapter separates **As-is** (state of the repositories on 2026-12-19) from **Target** (proposed, not implemented). |
 | [architecture/adr/](architecture/adr/) | Architecture Decision Records. ADR-001 … ADR-005 were accepted by the developer on 2026-12-19; new ADRs start as **Proposed**. |
 | [architecture/plan/](architecture/plan/) | Implementation and test concept for the target architecture (one app that starts the data-update steps as sub-tasks). |
+| [testing/](testing/) | Test strategy, test cases and traceability of the automated tests (proposal T0). |
 
 The older files `../architecture.md` and `../features.md` remain valid
 descriptions of findethedox internals; the arc42 chapters reference them
