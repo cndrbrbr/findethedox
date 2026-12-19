@@ -1,6 +1,6 @@
 # ADR-001 – findethedox hosts a single app that runs the tools as sub-processes
 
-**Status:** Proposed · **Date:** 2026-12-19 · **Supersedes:** –
+**Status:** Accepted (by cndrbrbr, 2026-12-19) · **Date:** 2026-12-19 · **Supersedes:** –
 
 ## Context
 

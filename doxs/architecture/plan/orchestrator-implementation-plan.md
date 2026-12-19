@@ -1,7 +1,7 @@
 # Implementation and Test Concept – Single App with Data-Update Sub-tasks
 
 **Status:** Proposal – awaiting developer approval. No code has been changed.
-Basis: arc42 chapters 1–12 and ADR-001 … ADR-005 (all *Proposed*).
+Basis: arc42 chapters 1–12 and ADR-001 … ADR-005 (all *Accepted*, 2026-12-19).
 
 ## 1. Goal and acceptance criteria
 

@@ -1,6 +1,6 @@
 # ADR-004 – Capability detection instead of platform-specific builds
 
-**Status:** Proposed · **Date:** 2026-12-19
+**Status:** Accepted (by cndrbrbr, 2026-12-19) · **Date:** 2026-12-19
 
 ## Context
 
