@@ -12,7 +12,7 @@ All items were verified in the code on 2026-12-19 unless marked as assumption.
 | T4 | **Slide / element references lost.** `Alle_Folientexte.txt` is page 1 for the whole deck; `names.txt` is one CSV text. A hit cannot point to slide *n* or to an EA element / diagram. | exporters, allmydox txt extraction | Viewer opens the text file, not the slide image. | Increment 5 (plan) |
 | T5 | No CLI for: Sparx batch + `names.txt`, PowerPoint export, findethedox cache build. allmydox CLI lacks the parallel passes and machine-readable progress. | all | Automation impossible without GUI. | ADR-002 |
 | T6 | Two copies of the PowerPoint exporter (`exporter`, `exporterpy3.13.5.py`) that differ. | exportPowerpointSlides | Unclear which is current. | Increment 1 |
-| T7 | No automated tests in findethedox, manageSparxRepos, exportPowerpointSlides; allmydox has `_test_real.py`, `_test_parallel.py` (not in CI). | all | Regressions undetected. | test concept in plan |
+| T7 | No automated tests in findethedox, manageSparxRepos, exportPowerpointSlides; allmydox has `_test_real.py`, `_test_parallel.py` (not in CI). | all | Regressions undetected. | test concept in plan; T0 proposal for findethedox + allmydox (`plan/T0-test-foundation.md`) |
 | T8 | allmydox CLI default model `en_core_web_sm` vs. setup installs `de_core_news_sm`. | allmydox README/`main.py` | Wrong language model when called from a script without `--model`. | orchestrator always passes `--model` |
 | T9 | XMI files and PNGs are not indexed. | allmydox extension list | Model structure / diagram text invisible. | Increment 5 (optional) |
 

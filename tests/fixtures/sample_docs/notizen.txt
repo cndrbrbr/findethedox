@@ -1,0 +1,4 @@
+Besprechungsnotizen
+
+Das Team plant eine Schulung für die Kunden. Die Schulung findet in Hamburg statt.
+Peter Wagner erklärt den Server und das Projekt.
