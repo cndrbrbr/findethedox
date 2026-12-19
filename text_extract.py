@@ -10,10 +10,40 @@ from __future__ import annotations
 
 import html.parser
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+
+SPREADSHEET_EXTENSIONS = (".xlsx", ".xls")
+
+# A sentence ends after . ! ? followed by whitespace
+_SENT_END_RE = re.compile(r"(?<=[.!?])\s+")
+# Spreadsheets: in addition every line (table row) is a sentence of its own.
+# Same rule as allmydox processor._ROW_SENT_RE (ADR-A002 there).
+_ROW_SENT_RE = re.compile(r"\n\s*|(?<=[.!?])\s+")
+
+
+def is_spreadsheet(filepath: str | Path) -> bool:
+    """True for formats whose lines are table rows (XLSX, XLS)."""
+    return Path(filepath).suffix.lower() in SPREADSHEET_EXTENSIONS
+
+
+def split_sentences(text: str, rows: bool = False) -> list[str]:
+    """Split text into sentences for the sentence panel.
+
+    rows=False: whitespace is collapsed, sentences end after . ! ?
+    rows=True (spreadsheets): each line is a sentence, and a cell text is
+    split further after . ! ?  The cells keep their separating blanks, so
+    the viewer finds the row text unchanged.
+    """
+    if rows:
+        pieces = _ROW_SENT_RE.split(text)
+    else:
+        pieces = _SENT_END_RE.split(re.sub(r"\s+", " ", text))
+    return [p.strip() for p in pieces if p.strip()]
 
 
 def extract_text(filepath: str | Path) -> str:

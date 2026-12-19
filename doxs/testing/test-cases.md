@@ -16,3 +16,8 @@
 | TC-S1 | `test_load_*`, `test_save_*`, `test_corrupt_file_returns_empty` | unit/test_config.py | settings file |
 | TC-S2 | `test_search_words` | unit/test_search_words.py | splitting of the search field, duplicates |
 | TC-A1 | `test_no_indexer_or_exporter_imports`, `test_core_modules_do_not_need_qt` | architecture/test_imports.py | ADR-001 |
+| TC-E1 | `test_spreadsheet_row_is_a_sentence`, `test_spreadsheet_cell_with_full_stop_is_split`, `test_text_lines_are_joined_as_before`, `test_empty_rows_are_dropped`, `test_is_spreadsheet` | unit/test_sentences.py | F1: sentence split per row; other formats unchanged |
+| TC-E2 | `test_sentence_panel_splits_xlsx_by_row` | test_text_extract.py | F1: XLSX in the sentence panel and the two-word contexts (needs PyQt6) |
+| TC-U1 | `test_update_adds_to_existing_pairs`, `test_build_has_one_row_per_pair` | integration/test_cache.py | F2: build + 3 updates = full build, one row per pair |
+| TC-U2 | `test_old_cache_with_repeated_pairs_is_consolidated` | integration/test_cache.py | F2: v2.13 cache compacted on update, `idx_cooc` still used |
+| TC-U3 | `test_cached_search_unchanged_by_stepwise_updates` | integration/test_cache.py | F2: search results equal to a full build |

@@ -12,3 +12,5 @@
 | Settings kept between sessions | README | `config.py` | TC-S1 |
 | findethedox does not import tool code | ADR-001 | all modules | TC-A1 |
 | Reads allmydox databases (contract) | ADR-002, arc42 ch. 3 | `query.py`, `cache.py` | all TC-Q / TC-C on the allmydox-made sample DB |
+| Sentence panel: spreadsheet row = sentence (v2.14) | plan F1, allmydox ADR-A002 | `text_extract.split_sentences`, `doc_viewer.*_containing` | TC-E1, TC-E2 |
+| Cache update without growth (v2.14) | plan F2 | `cache.build/update/_ensure_cooc_key` | TC-U1, TC-U2, TC-U3 |

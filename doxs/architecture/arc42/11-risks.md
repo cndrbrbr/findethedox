@@ -15,8 +15,8 @@ All items were verified in the code on 2026-12-19 unless marked as assumption.
 | T7 | No automated tests in findethedox, manageSparxRepos, exportPowerpointSlides; allmydox has `_test_real.py`, `_test_parallel.py` (not in CI). | all | Regressions undetected. | test concept in plan; T0 proposal for findethedox + allmydox (`plan/T0-test-foundation.md`) |
 | T8 | allmydox CLI default model `en_core_web_sm` vs. setup installs `de_core_news_sm`. | allmydox README/`main.py` | Wrong language model when called from a script without `--model`. | orchestrator always passes `--model` |
 | T9 | XMI files and PNGs are not indexed. | allmydox extension list | Model structure / diagram text invisible. | Increment 5 (optional) |
-| T10 | **Sentence panel: Excel sheet = one sentence.** Cells have no punctuation; whitespace incl. line breaks is collapsed before splitting. | `doc_viewer.sentences_containing/contexts_containing` | Panel useless for spreadsheets. | F1 (proposal, `plan/F1-F2-…`), allmydox ADR-A002 |
-| T11 | **Cache grows on every update.** `cooccurrence` has no unique key; `update()` appends a row for every pair seen again. Results are correct (summed at query time). | `cache.update()` | Larger cache files, slower searches over time. | F2 (proposal, `plan/F1-F2-…`) |
+| T10 | **Sentence panel: Excel sheet = one sentence.** Cells have no punctuation; whitespace incl. line breaks is collapsed before splitting. | `doc_viewer.sentences_containing/contexts_containing` | Panel useless for spreadsheets. | Fixed in v2.14 (F1, `plan/F1-F2-…`), allmydox ADR-A002 |
+| T11 | **Cache grows on every update.** `cooccurrence` has no unique key; `update()` appends a row for every pair seen again. Results are correct (summed at query time). | `cache.update()` | Larger cache files, slower searches over time. | Fixed in v2.14 (F2, `plan/F1-F2-…`) |
 
 ## 11.2 Risks of the target architecture
 

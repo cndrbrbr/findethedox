@@ -13,7 +13,7 @@ from PyQt6.QtWidgets import (
     QLabel, QPushButton, QWidget, QPlainTextEdit,
 )
 
-from text_extract import extract_text
+from text_extract import extract_text, is_spreadsheet, split_sentences
 
 
 class DocViewerDialog(QDialog):
@@ -173,10 +173,10 @@ def sentences_containing(filepath: str, word: str) -> list[tuple[str, int]]:
                         results.append((s.strip(), page_idx + 1))
             doc.close()
         else:
-            text = re.sub(r'\s+', ' ', extract_text(filepath))
-            for s in re.split(r'(?<=[.!?])\s+', text):
-                if s.strip() and w in s.lower():
-                    results.append((s.strip(), 0))
+            # Spreadsheets: one sentence per row (cells have no punctuation)
+            for s in split_sentences(extract_text(filepath), is_spreadsheet(filepath)):
+                if w in s.lower():
+                    results.append((s, 0))
     except Exception:
         return []
 
@@ -197,13 +197,15 @@ def contexts_containing(filepath: str, words: list[str]) -> list[tuple[str, int,
     ext = Path(filepath).suffix.lower()
     results: list[tuple[str, int, str]] = []
 
+    rows = is_spreadsheet(filepath)
+
     def scan(text: str, page: int):
         for para in re.split(r'\n\s*\n', text):
-            para = re.sub(r'\s+', ' ', para).strip()
             low = para.lower()
-            if not para or w1 not in low or w2 not in low:
+            if not para.strip() or w1 not in low or w2 not in low:
                 continue
-            sents = [x.strip() for x in re.split(r'(?<=[.!?])\s+', para) if x.strip()]
+            # Spreadsheets: a row is a sentence, a sheet is a paragraph
+            sents = split_sentences(para, rows)
             has1 = [w1 in x.lower() for x in sents]
             has2 = [w2 in x.lower() for x in sents]
             for x, a, b in zip(sents, has1, has2):

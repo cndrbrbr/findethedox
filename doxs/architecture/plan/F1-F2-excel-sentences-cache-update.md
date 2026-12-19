@@ -1,6 +1,6 @@
 # F1 / F2 – Excel sentences in the sentence panel; cache update without growth
 
-**Status:** Proposal – awaiting developer approval. No code changed.
+**Status:** Approved by the developer (2026-12-19, project thread) – implemented in v2.14.
 Counterpart for F1: allmydox ADR-A002 / plan `F1-spreadsheet-row-sentences.md` (*Proposed*).
 Relevant accepted ADRs: ADR-001 (no tool code imported), ADR-005 (cache consistency; F2 does not change status/rebuild logic).
 

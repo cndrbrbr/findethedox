@@ -224,6 +224,11 @@ it, showing all sentences from that document that contain the search word.
 Works for every format allmydox indexes: PDF, DOCX, DOC, XLSX, XLS, HTML/HTM,
 and TXT.
 
+In spreadsheets (XLSX, XLS) every **row** is a sentence, and a sheet is a
+paragraph; a long cell text is split further after `.` `!` `?`. The cells of
+a row are shown separated by two blanks. (allmydox v1.9 and later index
+spreadsheets the same way, so the two-word search counts agree with the panel.)
+
 ### Double-click — open document viewer
 
 Double-clicking opens the built-in document viewer at the relevant page.
@@ -338,7 +343,9 @@ database whose cache is missing or outdated:
 
 - A database without a cache gets a full build.
 - A database marked ⚠ gets an incremental update — only the new documents
-  are processed.
+  are processed. Their scores are added to the word pairs already in the
+  cache, so the cache file does not grow with every update. A cache made by
+  v2.13 or earlier is compacted once during its next update.
 
 A progress dialog shows each step. The status icons refresh automatically when
 the operation completes.
