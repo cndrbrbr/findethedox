@@ -45,7 +45,6 @@ Full pipeline requires the Windows node (C2, C4). On Linux the same app runs
 `index` and `cache_update` only and shows exporter steps as *not available
 on this host*.
 
-> **Open question Q2:** Is the main operating environment Windows (likely,
-> given drive-letter support and COM exporters) or a Linux machine that
-> receives exports from Windows? The plan works for both but the first
-> increment should target the main one.
+> **Q2 (resolved 2026-12-19):** the main operating environment is
+> **Windows**, which runs the full pipeline. Linux remains supported for
+> indexing, cache and exploration.

@@ -42,7 +42,7 @@ flowchart LR
 
 | Repo | Change | Files |
 |---|---|---|
-| exportPowerpointSlides | Extract core from GUI into `pptx_export.py` (CLI + function); stable paths + `manifest.json`; per-deck timeout; decide which of `exporter` / `exporterpy3.13.5.py` is canonical, remove the other (T6). GUI calls core. | new `pptx_export.py`, changed `exporter*.py`, `tests/` |
+| exportPowerpointSlides | Extract core from GUI into `pptx_export.py` (CLI + function); stable paths + `manifest.json`; per-deck timeout; keep `exporter` as canonical (renamed to `.py`), remove `exporterpy3.13.5.py` (T6, Q4). GUI calls core. | new `pptx_export.py`, changed `exporter*.py`, `tests/` |
 | manageSparxRepos | Extract folder scan + `names.txt` into `ea_batch_export.py` (CLI); stable model folder instead of `_unique_model_folder()`; manifest; JS unchanged except output folder argument if needed. | new `ea_batch_export.py`, changed `ea_batch_export_gui.py`, `tests/` |
 | allmydox | `--jsonl`, `--workers` (reuse GUI pass logic from a shared module), exit codes; `--version` with contract. | `main.py`, possibly new `pipeline_core.py` shared with `gui.py`, `tests/` |
 | findethedox | `main.py cache --db … [--rebuild] --jsonl` sub-command. | `main.py`, `tests/` |
@@ -106,8 +106,8 @@ can run the update; UI shows those runs from `jobs.db`. No resident service.
 
 ## 3. Test concept
 
-Test framework: **pytest** (allmydox already has Python test scripts; no
-framework exists elsewhere – proposal, needs approval as new dev dependency).
+Test framework: **pytest**, CI: **GitHub Actions** on Linux + Windows runners
+(accepted by the developer, Q5).
 Test data: small synthetic files generated in fixtures (PDF/DOCX/TXT, a
 minimal `.qea` with `t_object`, a 3-slide `.pptx` via python-pptx); never
 production data.
@@ -145,8 +145,8 @@ run*, never as passed.
 | ID | Question |
 |---|---|
 | Q1 | ~~Should findethedox get the same `AGENTS.md` as the sibling repositories?~~ Resolved: added (same file as the sibling repos). |
-| Q2 | Main operating environment: Windows (full pipeline) or Linux receiving exports? |
-| Q3 | Is the `<timestamp>_<name>` export folder used by anyone as a history? (ADR-003 replaces it, legacy flag keeps it.) |
-| Q4 | Which `exporter` file in exportPowerpointSlides is canonical? |
-| Q5 | Accept pytest + GitHub Actions as new development dependencies? |
+| Q2 | ~~Main operating environment?~~ Resolved: **Windows** runs the full pipeline; I1/I2 target Windows first, Linux stays supported for index + cache. |
+| Q3 | ~~Is the timestamped export folder used as a history?~~ Resolved: **no** – replaced by stable folders (ADR-003), `--legacy-names` keeps the old behaviour. |
+| Q4 | ~~Which exporter file is canonical?~~ Resolved: **`exporter`** (newer title recognition, Windows-safe names); `exporterpy3.13.5.py` is removed in I1. |
+| Q5 | ~~pytest + GitHub Actions?~~ Resolved: **yes, both** (Linux + Windows runners). |
 | Q6 | Priority among the I5 candidates (F1–F5)? |
