@@ -70,7 +70,7 @@ source databases are merged and deduplicated.
 ### Single-click — sentence preview
 Single-clicking a document opens a sentence panel alongside it, showing all
 sentences from that document that contain the search word. Extraction runs in
-a background thread; works for PDF, DOCX, and TXT files.
+a background thread; works for PDF, DOCX, DOC, XLSX, XLS, HTML/HTM, and TXT.
 
 ### Double-click — document viewer
 Double-clicking opens the built-in document viewer at the first relevant page.
@@ -84,9 +84,10 @@ Pages are rendered as images. The viewer opens at the first page containing
 the word; all occurrences on the visible page are highlighted in yellow.
 **◀ Prev** and **Next ▶** buttons navigate between pages.
 
-### DOCX and TXT
-Content is displayed as plain text. The cursor is placed at the first
-occurrence of the word and scrolled into view.
+### DOCX, DOC, XLSX, XLS, HTML/HTM, and TXT
+Content is displayed as plain text, extracted the same way allmydox extracts
+it (spreadsheet rows as lines, HTML without markup; `.doc` via LibreOffice).
+The cursor is placed at the first occurrence of the word and scrolled into view.
 
 ---
 

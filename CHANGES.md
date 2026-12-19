@@ -641,6 +641,38 @@ confusing.
 
 ---
 
+## v2.13 — 2026-12-19  Viewer for DOC, XLS(X) and HTML; python-docx dependency
+
+### Fixes
+
+- **DOC, XLS, XLSX, HTML/HTM in viewer and sentence panel.** Only PDF, DOCX
+  and TXT were read properly; every other file was read as UTF-8 text, so
+  spreadsheets and `.doc` files showed binary garbage and HTML showed raw
+  markup. The new module `text_extract.py` holds the readers from allmydox
+  `extractor.py`, so the viewer shows the text allmydox indexed. `.doc` needs
+  LibreOffice, as in allmydox.
+- **Missing dependency.** `doc_viewer.py` imports `python-docx`, but
+  `requirements.txt` did not list it, so DOCX files could not be opened after
+  a fresh setup. `requirements.txt` now lists `python-docx`, `openpyxl` and
+  `xlrd`; `setup.sh` / `setup.bat` verify them.
+
+### Tests
+
+First automated tests: `tests/test_text_extract.py` (run with
+`python3 -m pytest tests`).
+
+### Files changed
+
+| File | Change |
+|---|---|
+| `text_extract.py` | New: `extract_text()` for all non-PDF formats |
+| `doc_viewer.py` | Viewer, `sentences_containing()` and `contexts_containing()` use `extract_text()` |
+| `requirements.txt`, `setup.sh`, `setup.bat` | `python-docx`, `openpyxl`, `xlrd` |
+| `tests/test_text_extract.py` | New |
+| `README.md`, `features.md`, `architecture.md` | Supported viewer formats |
+
+---
+
 ## v2.12 — 2026-10-25  Search numbers and codes
 
 Requires databases indexed with allmydox v1.8, which stores numbers and codes

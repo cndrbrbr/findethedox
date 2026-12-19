@@ -6,7 +6,7 @@ python -m pip install -r requirements.txt
 
 echo.
 echo Verifying...
-python -c "import PyQt6, wordcloud, fitz, matplotlib; print('All dependencies OK')"
+python -c "import PyQt6, wordcloud, fitz, matplotlib, docx, openpyxl, xlrd; print('All dependencies OK')"
 
 echo.
 echo Setup complete. Run with:

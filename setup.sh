@@ -19,11 +19,14 @@ echo "Installing dependencies..."
 echo "Verifying..."
 python3 - <<'EOF'
 from PyQt6.QtCore import PYQT_VERSION_STR
-import wordcloud, fitz, matplotlib
+import wordcloud, fitz, matplotlib, docx, openpyxl, xlrd
 print(f"  PyQt6        {PYQT_VERSION_STR}")
 print(f"  wordcloud    {wordcloud.__version__}")
 print(f"  pymupdf      {fitz.__version__}")
 print(f"  matplotlib   {matplotlib.__version__}")
+print(f"  python-docx  {docx.__version__}")
+print(f"  openpyxl     {openpyxl.__version__}")
+print(f"  xlrd         {xlrd.__version__}")
 EOF
 
 echo ""

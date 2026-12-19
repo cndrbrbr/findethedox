@@ -13,6 +13,8 @@ Runs on **Linux** and **Windows**.
 
 - Python 3.9 or newer
 - One or more `allmydox.db` databases produced by [allmydox](https://github.com/cndrbrbr/allmydox)
+- Optional: [LibreOffice](https://www.libreoffice.org) to show `.doc` files
+  (the same requirement as allmydox has for indexing them)
 
 ---
 
@@ -32,7 +34,8 @@ cd findethedox
 setup.bat
 ```
 
-Both scripts install PyQt6, wordcloud, pymupdf, and matplotlib.
+Both scripts install PyQt6, wordcloud, pymupdf, matplotlib, python-docx,
+openpyxl, and xlrd.
 
 ---
 
@@ -218,7 +221,8 @@ The panel updates whenever the active word changes:
 
 Single-clicking any document in the list opens a **sentence panel** alongside
 it, showing all sentences from that document that contain the search word.
-Works for PDF, DOCX, and TXT files.
+Works for every format allmydox indexes: PDF, DOCX, DOC, XLSX, XLS, HTML/HTM,
+and TXT.
 
 ### Double-click — open document viewer
 
@@ -236,10 +240,16 @@ containing the word; all occurrences of the word on the visible page are
 
 Use the **◀ Prev** and **Next ▶** buttons to move between pages.
 
-### DOCX and TXT files
+### DOCX, DOC, XLSX, XLS, HTML/HTM, and TXT files
 
-The file content is shown as plain text. The cursor is placed at the first
-occurrence of the word and scrolled into view.
+The file's text is shown as plain text, read the same way allmydox read it
+when indexing: Word paragraphs, spreadsheet cells (one line per row, sheets
+separated by a blank line), and HTML without tags, scripts, and styles. The
+cursor is placed at the first occurrence of the word and scrolled into view.
+
+`.doc` files are converted with LibreOffice. Without LibreOffice the viewer
+shows *Cannot open file: LibreOffice not found …* and the sentence panel stays
+empty.
 
 ---
 
