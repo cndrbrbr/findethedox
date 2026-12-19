@@ -1,7 +1,7 @@
 # I1 – Headless `cache` command (findethedox)
 
 **Status:** Proposal – awaiting developer approval. No code changed.
-Plan: `orchestrator-implementation-plan.md`, increment I1. ADR-002 (*Proposed*).
+Plan: `orchestrator-implementation-plan.md`, increment I1. ADR-002 (*Accepted*, 2026-12-19).
 Decision: Q5 pytest + GitHub Actions.
 
 ## 1. Changes
