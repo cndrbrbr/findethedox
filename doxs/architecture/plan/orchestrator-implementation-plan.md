@@ -144,7 +144,7 @@ run*, never as passed.
 
 | ID | Question |
 |---|---|
-| Q1 | Should findethedox get the same `AGENTS.md` as the sibling repositories? |
+| Q1 | ~~Should findethedox get the same `AGENTS.md` as the sibling repositories?~~ Resolved: added (same file as the sibling repos). |
 | Q2 | Main operating environment: Windows (full pipeline) or Linux receiving exports? |
 | Q3 | Is the `<timestamp>_<name>` export folder used by anyone as a history? (ADR-003 replaces it, legacy flag keeps it.) |
 | Q4 | Which `exporter` file in exportPowerpointSlides is canonical? |

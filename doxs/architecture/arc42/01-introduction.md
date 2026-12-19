@@ -36,6 +36,5 @@ rather than by file location:
 | Data maintainer | Runs the update periodically; needs status, logs, error lists. |
 | AI coding agent | Works within documented architecture and accepted ADRs. |
 
-> **Open question Q1:** findethedox itself has no `AGENTS.md` yet, while the
-> three sibling repositories do. This documentation assumes the same rules
-> apply here.
+> **Q1 (resolved 2026-12-19):** findethedox now has the same `AGENTS.md` as
+> the three sibling repositories; its rules apply here.
