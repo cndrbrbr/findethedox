@@ -109,3 +109,22 @@ def test_sentence_panel_uses_extracted_text(tmp_path):
     assert all("<" not in s for s, _ in sents)
     ctx = contexts_containing(str(f), ["motor", "pumpe"])
     assert ("Motor und Pumpe sind neu.", 0, "sentence") in ctx
+
+
+def test_sentence_panel_splits_xlsx_by_row(tmp_path):
+    """F1 regression: an Excel sheet showed as one sentence."""
+    pytest.importorskip("PyQt6.QtWidgets")
+    openpyxl = pytest.importorskip("openpyxl")
+    from doc_viewer import contexts_containing, sentences_containing
+
+    wb = openpyxl.Workbook()
+    for row in (("Motor", "Typ A", 450), ("Pumpe", "Typ B", 120), ("Motor", "Pumpe", "neu")):
+        wb.active.append(row)
+    f = tmp_path / "a.xlsx"
+    wb.save(f)
+    assert sentences_containing(str(f), "motor") == [
+        ("Motor  Typ A  450", 0), ("Motor  Pumpe  neu", 0)]
+    ctx = contexts_containing(str(f), ["motor", "pumpe"])
+    assert ("Motor  Pumpe  neu", 0, "sentence") in ctx
+    # the sheet is the paragraph: rows with either word, joined
+    assert ("Motor  Typ A  450 … Pumpe  Typ B  120 … Motor  Pumpe  neu", 0, "paragraph") in ctx

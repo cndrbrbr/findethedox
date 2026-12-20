@@ -1,0 +1,7 @@
+Projektbericht Alpha
+
+Anna Schmidt leitet das Projekt in Berlin. Das Projekt verwendet einen neuen Server im Rechenzentrum.
+Der Server meldet seit dem 2024-08-23 den Fehler ERR-0042.
+
+Die Kunden erhalten jeden Monat einen Bericht. Der Bericht beschreibt den Fortschritt des Projekts.
+Anna Schmidt prüft den Bericht vor dem Versand.

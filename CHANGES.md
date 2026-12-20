@@ -1073,3 +1073,37 @@ replaced with ASCII art during documentation authoring. It was restored to
 both `README.md` (after the screenshot) and `architecture.md` (Overview
 section). The diagram shows the data flow from source databases through the
 cache to the UI, and from document files to the sentence panel and viewer.
+
+---
+
+## v2.14 — 2026-12-19  Spreadsheet rows as sentences; cache update without growth
+
+Plan: `doxs/architecture/plan/F1-F2-excel-sentences-cache-update.md`
+(approved by the developer on 2026-12-19). Counterpart: allmydox ADR-A002.
+
+### Fixes
+
+- **F1 – Excel sheet shown as one sentence.** The sentence panel collapsed
+  all line breaks and split only after `.` `!` `?`; spreadsheet cells have no
+  punctuation, so a whole sheet became one "sentence". For XLSX/XLS every row
+  is now a sentence (a cell text is split further after `.` `!` `?`), the
+  sheet stays the paragraph. Other formats are unchanged.
+- **F2 – cache grew with every update.** `cache.update()` appended a row for
+  every word pair it saw again. Search results were right (scores are summed
+  per pair), but the table and its index grew. `cooccurrence` now has the
+  unique index `idx_cooc_uk`, and `update()` adds scores to the existing row
+  (as `word_freq` already did). Caches from v2.13 or earlier are compacted
+  once on their next update; no rebuild is needed.
+
+### Tests
+
+`tests/unit/test_sentences.py` (TC-E1), `test_sentence_panel_splits_xlsx_by_row`
+(TC-E2), four new cache tests in `tests/integration/test_cache.py` (TC-U1…U3).
+
+### Files changed
+
+| File | Change |
+|---|---|
+| `text_extract.py` | `is_spreadsheet()`, `split_sentences()` (Qt-free) |
+| `doc_viewer.py` | `sentences_containing()` / `contexts_containing()` split spreadsheets by row |
+| `cache.py` | `idx_cooc_uk` in `build()`; upsert in `update()`; `_ensure_cooc_key()` |

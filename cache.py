@@ -217,6 +217,8 @@ def build(db_paths, cache_path: str, progress: ProgressFn | None = None):
         DROP TABLE freq_raw;
 
         CREATE UNIQUE INDEX idx_wf_uk ON word_freq(word, kind);
+        CREATE UNIQUE INDEX idx_cooc_uk
+            ON cooccurrence(src_word, src_kind, tgt_word, tgt_kind);
         CREATE INDEX idx_cooc ON cooccurrence(lower(src_word));
         CREATE INDEX idx_wf   ON word_freq(kind, freq DESC);
     """)
@@ -238,10 +240,36 @@ def build(db_paths, cache_path: str, progress: ProgressFn | None = None):
         progress("Done", total, total)
 
 
+def _ensure_cooc_key(conn: sqlite3.Connection):
+    """Give cooccurrence one row per word pair (unique index idx_cooc_uk).
+
+    Caches built by v2.13 and earlier have no such index, and update() added
+    a second row for every pair that a new document contained again.  Such a
+    cache is consolidated once: the rows of each pair are summed, so search
+    results stay the same."""
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='index' "
+                    "AND name='idx_cooc_uk'").fetchone():
+        return
+    conn.executescript("""
+        CREATE TABLE cooc_sum AS
+            SELECT src_word, src_kind, tgt_word, tgt_kind, SUM(score) AS score
+            FROM cooccurrence
+            GROUP BY src_word, src_kind, tgt_word, tgt_kind;
+        DROP TABLE cooccurrence;
+        ALTER TABLE cooc_sum RENAME TO cooccurrence;
+        CREATE UNIQUE INDEX idx_cooc_uk
+            ON cooccurrence(src_word, src_kind, tgt_word, tgt_kind);
+        CREATE INDEX idx_cooc ON cooccurrence(lower(src_word));
+    """)
+    conn.commit()
+
+
 def update(db_paths, cache_path: str, progress: ProgressFn | None = None):
     """
-    Append scores for documents added to any source DB since the cache was
+    Add scores for documents added to any source DB since the cache was
     last built or updated.  Each source has its own max_file_id watermark.
+    Scores of word pairs already in the cache are added to their row, so
+    the cache does not grow by repeated pairs.
     """
     paths = _norm(db_paths)
     conn = sqlite3.connect(cache_path)
@@ -270,6 +298,8 @@ def update(db_paths, cache_path: str, progress: ProgressFn | None = None):
         if progress:
             progress("Already up to date", 1, 1)
         return
+
+    _ensure_cooc_key(conn)
 
     n_steps = len(_build_steps(codes=True))
     total = len(sources_to_update) * (n_steps + 1)
@@ -307,9 +337,11 @@ def update(db_paths, cache_path: str, progress: ProgressFn | None = None):
             progress(lbl, offset + n_steps, total)
 
         conn.executescript("""
-            INSERT INTO cooccurrence
+            INSERT INTO cooccurrence(src_word, src_kind, tgt_word, tgt_kind, score)
                 SELECT sw, sk, tw, tk, SUM(sc)
-                FROM raw_delta GROUP BY sw, sk, tw, tk;
+                FROM raw_delta GROUP BY sw, sk, tw, tk
+                ON CONFLICT(src_word, src_kind, tgt_word, tgt_kind)
+                DO UPDATE SET score = score + excluded.score;
 
             INSERT INTO word_freq(word, kind, freq)
                 SELECT word, kind, SUM(freq) FROM freq_delta GROUP BY word, kind
